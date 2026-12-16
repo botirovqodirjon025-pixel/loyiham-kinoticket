@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To'lov - KinoTicket</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body class="payment-page">
+    <header>
+        <a href="index.html" class="logo">KINO<span>TICKET</span></a>
+        <a href="index.html#booking-modal" class="text-link">Orqaga</a>
+    </header>
+
+    <main class="payment-wrapper">
+        <form action="success.html" class="payment-page-card">
+            <h1>To'lov qilish</h1>
+            <p class="payment-description">To'lov usulini tanlang</p>
+
+            <div class="payment-options">
+                <label class="payment-option">
+                    <input type="radio" name="payment" checked>
+                    <span class="payment-card">
+                        <strong>Plastik karta</strong>
+                        <small>Humo, Uzcard, Visa</small>
+                    </span>
+                </label>
+                <label class="payment-option">
+                    <input type="radio" name="payment">
+                    <span class="payment-card">
+                        <strong>Mobil to'lov</strong>
+                        <small>Payme, Click</small>
+                    </span>
+                </label>
+            </div>
+
+            <label class="booking-field">
+                <span>Karta raqami</span>
+                <input type="text" inputmode="numeric" maxlength="19" placeholder="8600 0000 0000 0000" required>
+            </label>
+
+            <div class="payment-small-fields">
+                <label class="booking-field">
+                    <span>Amal qilish muddati</span>
+                    <input type="text" maxlength="5" placeholder="MM/YY" required>
+                </label>
+                <label class="booking-field">
+                    <span>CVV</span>
+                    <input type="password" inputmode="numeric" maxlength="3" placeholder="•••" required>
+                </label>
+            </div>
+
+            <div class="booking-summary">
+                <span>Jami to'lov</span>
+                <strong>50 000 so'm</strong>
+            </div>
+
+            <a href="success.html" class="btn">To'lovni amalga oshirish</a>
+        </form>
+    </main>
+</body>
+</html>

@@ -1,0 +1,601 @@
+/* Asosiy o'zgaruvchilar va sozlamalar */
+:root {
+    --bg-dark: #0b0c10;
+    --bg-card: #161822;
+    --bg-hover: #1f2232;
+    --primary: #e50914;
+    --primary-hover: #f40612;
+    --vip-color: #f5c518;
+    --text-main: #ffffff;
+    --text-muted: #9ca3af;
+    --border-color: #2a2e42;
+    --success: #10b981;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* Navbar */
+header {
+    background-color: rgba(11, 12, 16, 0.95);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 5%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text-main);
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav a:hover, nav a.active {
+    color: var(--text-main);
+}
+
+/* Tugmalar */
+.btn {
+    display: inline-block;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+/* Hero Banner */
+.hero {
+    background: linear-gradient(to right, rgba(11, 12, 16, 0.95) 35%, rgba(11, 12, 16, 0.4)),
+                url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1600&q=80') center/cover;
+    padding: 5rem 5%;
+    min-height: 450px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.booking-hero {
+    min-height: 100vh;
+}
+
+.hero-badge {
+    background-color: var(--primary);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    max-width: 600px;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.hero p {
+    color: var(--text-muted);
+    max-width: 500px;
+    margin-bottom: 2rem;
+}
+
+/* Filmlar bo'limi va JS-siz filtrlash */
+.container {
+    padding: 3rem 5%;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+/* Filmlar Grid */
+.movies-grid {
+    width: 100%;
+    margin-top: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 2rem;
+}
+
+.movie-card {
+    background-color: var(--bg-card);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.movie-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+}
+
+.movie-poster {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.movie-info {
+    padding: 1.25rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.movie-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.rating {
+    color: var(--vip-color);
+    font-weight: bold;
+}
+
+.movie-title {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.movie-cinema {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+.buy-btn {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background-color: var(--bg-hover);
+    color: white;
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: 0.3s;
+    margin-top: auto;
+}
+
+.buy-btn:hover {
+    background-color: var(--primary);
+}
+
+/* Modal oyna (CSS :target orqali boshqariladi) */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.85);
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+.modal:target {
+    display: flex;
+}
+
+.modal-content {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    max-width: 600px;
+    width: 100%;
+    padding: 2rem;
+    position: relative;
+}
+
+.modal-subtitle {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.close-modal {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.5rem;
+    font-size: 1.8rem;
+    line-height: 1;
+    color: var(--text-muted);
+    text-decoration: none;
+}
+
+.close-modal:hover {
+    color: white;
+}
+
+.screen {
+    background: linear-gradient(to bottom, #ffffff, rgba(255,255,255,0.1));
+    height: 8px;
+    width: 80%;
+    margin: 1.5rem auto 0.5rem;
+    border-radius: 50%;
+    box-shadow: 0 10px 25px rgba(255, 255, 255, 0.4);
+}
+
+.screen-text {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    letter-spacing: 3px;
+}
+
+/* JS-siz interaktiv o'rindiqlar (Checkbox orqali) */
+.seats-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.seat-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.row-label {
+    width: 20px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.seat {
+    position: relative;
+    width: 34px;
+    height: 34px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.seat input {
+    display: none;
+}
+
+.seat span {
+    width: 100%;
+    height: 100%;
+    background-color: #2a2e42;
+    border-radius: 6px 6px 2px 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    transition: 0.2s;
+}
+
+.seat:hover span {
+    background-color: #4b5275;
+}
+
+.seat.vip span {
+    border: 1px solid var(--vip-color);
+}
+
+/* O'rindiq bosilganda qizil rangga o'zgarishi */
+.seat input:checked + span {
+    background-color: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.seat.occupied {
+    background-color: #11131a;
+    color: #444;
+    border-radius: 6px 6px 2px 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    cursor: not-allowed;
+}
+
+/* Legend */
+.legend {
+    display: flex;
+    justify-content: center;
+    gap: 1.2rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-box {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+}
+
+.box-standard { background-color: #2a2e42; }
+.box-vip { background-color: #2a2e42; border: 1px solid var(--vip-color); }
+.box-selected { background-color: var(--primary); }
+.box-occupied { background-color: #11131a; }
+
+/* To'lov paneli */
+.checkout-bar {
+    border-top: 1px solid var(--border-color);
+    padding-top: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.selected-label {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.total-price {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--success);
+}
+
+/* Oddiy chipta olish oynasi */
+.simple-booking {
+    max-width: 460px;
+}
+
+.simple-booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 1.25rem;
+}
+
+.booking-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.booking-field select {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--bg-dark);
+    color: white;
+    font-size: 1rem;
+}
+
+.booking-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-muted);
+}
+
+.booking-summary strong {
+    color: var(--success);
+    font-size: 1.15rem;
+}
+
+.booking-button {
+    width: 100%;
+}
+
+/* Alohida to'lov sahifasi */
+.text-link {
+    color: var(--text-muted);
+    text-decoration: none;
+}
+
+.text-link:hover {
+    color: white;
+}
+
+.payment-wrapper {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.payment-page-card {
+    width: min(460px, 100%);
+    padding: 2rem;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    background-color: var(--bg-card);
+}
+
+.payment-description {
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+.payment-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.payment-option input {
+    display: none;
+}
+
+.payment-card {
+    min-height: 74px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background-color: var(--bg-dark);
+    cursor: pointer;
+}
+
+.payment-card small {
+    color: var(--text-muted);
+}
+
+.payment-option input:checked + .payment-card {
+    border-color: var(--primary);
+    background-color: rgba(229, 9, 20, 0.08);
+}
+
+.payment-page-card .booking-field input {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--bg-dark);
+    color: white;
+    font-size: 1rem;
+}
+
+.payment-small-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 14px 0;
+}
+
+.payment-page-card .booking-summary {
+    margin-bottom: 14px;
+}
+
+.success-page {
+    text-align: center;
+}
+
+.success-page .btn {
+    margin-top: 1.5rem;
+}
+
+/* Muvaffaqiyatli xabar va Login formasi */
+.success-box {
+    text-align: center;
+}
+
+.success-icon {
+    width: 60px;
+    height: 60px;
+    background-color: var(--success);
+    color: white;
+    font-size: 2rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+}
+
+.login-form input {
+    width: 100%;
+    padding: 12px 16px;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: white;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* Footer */
+footer {
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    padding: 2rem 5%;
+    color: var(--text-muted);
+    margin-top: 4rem;
+}
+
+/* Mobil moslashuv */
+@media (max-width: 600px) {
+    .hero h1 { font-size: 2rem; }
+    nav ul { display: none; }
+    .seat { width: 28px; height: 28px; }
+}
